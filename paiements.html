@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paiements – Dashboard Étudiant</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --bg2:#162033;
+      --card:rgba(255,255,255,.08);
+      --border:rgba(255,255,255,.18);
+      --accent:#ffcc00;
+      --text:#ffffff;
+      --muted:#cfcfcf;
+      --ok:#3dff6a;
+      --bad:#ff5c5c;
+    }
+    *{box-sizing:border-box;font-family:'Segoe UI',Roboto,Arial,sans-serif}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    linear-gradient(
+      rgba(11,18,32,0.75),
+      rgba(22,32,51,0.75)
+    ),
+    url("background.jpg") no-repeat center center fixed;
+  background-size: cover;
+  color:var(--text);
+}
+
+    header{
+      padding:20px 28px;
+      background:rgba(0,0,0,.35);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--border);
+    }
+    header h1{margin:0;font-size:22px}
+    header span{color:var(--accent)}
+
+    .container{
+      padding:26px;
+      display:grid;
+      grid-template-columns:260px 1fr;
+      gap:26px;
+    }
+
+    /* SIDEBAR */
+    .sidebar{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:22px;
+      backdrop-filter:blur(14px);
+      height:fit-content;
+    }
+    .profile{text-align:center;margin-bottom:22px}
+    .avatar{
+      width:90px;height:90px;border-radius:50%;
+      background:linear-gradient(135deg,#ffcc00,#ff9900);
+      display:flex;align-items:center;justify-content:center;
+      font-size:36px;font-weight:700;color:#1a1a1a;
+      margin:0 auto 10px;
+    }
+    .profile h2{margin:6px 0 2px;font-size:18px}
+    .profile p{margin:0;font-size:13px;color:var(--muted)}
+
+    .menu a{
+      display:block;text-decoration:none;text-align:center;
+      margin-top:10px;padding:12px;border-radius:14px;
+      border:1px solid var(--border);
+      background:rgba(0,0,0,.25);color:#fff;font-size:14px;
+      transition:.2s;
+    }
+    .menu a:hover,.menu a.active{
+      background:linear-gradient(135deg,#ffcc00,#ff9900);
+      color:#1a1a1a;font-weight:600;
+    }
+
+    /* MAIN */
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:22px;
+      padding:26px;
+      backdrop-filter:blur(14px);
+      box-shadow:0 20px 50px rgba(0,0,0,.45);
+      animation:fade .6s ease;
+      margin-bottom:22px;
+    }
+    @keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+    .card h3{margin:0 0 18px;font-size:20px;color:var(--accent)}
+
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    th,td{padding:10px;border-bottom:1px solid var(--border)}
+    th{color:var(--accent);text-align:left}
+
+    .ok{color:var(--ok);font-weight:600}
+    .bad{color:var(--bad);font-weight:600}
+
+    .resume{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px
+    }
+    .box{
+      padding:16px;border-radius:16px;background:rgba(0,0,0,.25);text-align:center
+    }
+    .box h4{margin:0 0 6px;color:var(--accent)}
+    .box p{margin:0;color:var(--muted)}
+
+    @media(max-width:900px){.container{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Paiements <span>Scolarité</span></h1>
+</header>
+
+<div class="container">
+
+  <!-- MENU -->
+  <aside class="sidebar">
+    <div class="profile">
+      <div class="avatar">T</div>
+      <h2>TELOU</h2>
+      <p>Essodina Hyacinthe</p>
+    </div>
+
+    <nav class="menu">
+      <a href="acceuil.html">Informations</a>
+      <a href="notes.html">Notes</a>
+      <a href="paiements.html" class="active">Paiements</a>
+      <a href="qr.html">Code QR</a>
+      <a href="index.html">Déconnexion</a>
+    </nav>
+  </aside>
+
+  <!-- CONTENT -->
+  <main>
+
+    <div class="card">
+      <h3>Résumé de la scolarité</h3>
+      <div class="resume">
+        <div class="box">
+          <h4>Écolage total</h4>
+          <p>375 000 FCFA</p>
+        </div>
+        <div class="box">
+          <h4>Paiement mensuel</h4>
+          <p>37 500 FCFA / mois</p>
+        </div>
+        <div class="box">
+          <h4>Durée</h4>
+          <p>10 mois</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Année universitaire 2024 – 2025</h3>
+      <table>
+        <tr><th>Mois</th><th>Montant</th><th>Statut</th></tr>
+        <tr><td>Septembre</td><td>37 500</td><td class="ok">Payé</td></tr>
+        <tr><td>Octobre</td><td>37 500</td><td class="ok">Payé</td></tr>
+        <tr><td>Novembre</td><td>37 500</td><td class="ok">Payé</td></tr>
+        <tr><td>Décembre</td><td>37 500</td><td class="ok">Payé</td></tr>
+        <tr><td>Janvier</td><td>37 500</td><td class="ok">Payé</td></tr>
+        <tr><td>Février</td><td>37 500</td><td class="ok">Payé</td></tr>
+        <tr><td>Mars</td><td>37 500</td><td class="ok">Payé</td></tr>
+        <tr><td>Avril</td><td>37 500</td><td class="ok">Payé</td></tr>
+        <tr><td>Mai</td><td>37 500</td><td class="ok">Payé</td></tr>
+        <tr><td>Juin</td><td>37 500</td><td class="ok">Payé</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Année universitaire 2025 – 2026</h3>
+      <table>
+        <tr><th>Mois</th><th>Montant</th><th>Statut</th></tr>
+        <tr><td>Octobre</td><td>37 500</td><td class="ok">Payé</td></tr>
+        <tr><td>Novembre</td><td>37 500</td><td class="ok">Payé</td></tr>
+        <tr><td>Décembre</td><td>37 500</td><td class="bad">Non payé</td></tr>
+        <tr><td>Janvier</td><td>37 500</td><td class="bad">Non payé</td></tr>
+        <tr><td>Février</td><td>37 500</td><td class="bad">Non payé</td></tr>
+        <tr><td>Mars</td><td>37 500</td><td class="bad">Non payé</td></tr>
+        <tr><td>Avril</td><td>37 500</td><td class="bad">Non payé</td></tr>
+        <tr><td>Mai</td><td>37 500</td><td class="bad">Non payé</td></tr>
+        <tr><td>Juin</td><td>37 500</td><td class="bad">Non payé</td></tr>
+        <tr><td>Juillet</td><td>37 500</td><td class="bad">Non payé</td></tr>
+      </table>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>

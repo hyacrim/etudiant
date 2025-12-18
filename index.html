@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connexion</title>
+  <style>
+    :root{
+      --primary:#ffcc00;
+      --dark:#0b1220;
+      --glass:rgba(255,255,255,0.12);
+      --border:rgba(255,255,255,0.25);
+    }
+    *{box-sizing:border-box;font-family:'Segoe UI',Roboto,Arial,sans-serif}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:url('background.jpg') center/cover no-repeat fixed; /* garde ton image */
+    }
+    .overlay{
+      position:fixed;
+      inset:0;
+      background:linear-gradient(120deg,rgba(0,0,0,.6),rgba(0,0,0,.3));
+    }
+    .login-box{
+      position:relative;
+      z-index:2;
+      width:360px;
+      max-width:92%;
+      padding:30px 26px;
+      border-radius:22px;
+      background:var(--glass);
+      backdrop-filter: blur(15px);
+      border:1px solid var(--border);
+      box-shadow:0 30px 70px rgba(0,0,0,.5);
+      color:#fff;
+      animation:fadeUp .8s ease;
+    }
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(25px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    h1{
+      margin:0 0 6px;
+      text-align:center;
+      font-size:26px;
+      letter-spacing:.5px;
+    }
+    .subtitle{
+      text-align:center;
+      font-size:14px;
+      color:#ddd;
+      margin-bottom:22px;
+    }
+    .field{margin-bottom:16px}
+    label{
+      display:block;
+      margin-bottom:6px;
+      font-size:13px;
+      color:#f2f2f2;
+    }
+    input{
+      width:100%;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:rgba(0,0,0,.25);
+      color:#fff;
+      font-size:14px;
+      outline:none;
+      transition:.25s;
+    }
+    input::placeholder{color:#bbb}
+    input:focus{
+      border-color:var(--primary);
+      box-shadow:0 0 0 3px rgba(255,204,0,.25);
+    }
+    button{
+      width:100%;
+      margin-top:6px;
+      padding:13px;
+      border:none;
+      border-radius:16px;
+      font-size:15px;
+      font-weight:700;
+      cursor:pointer;
+      color:#1a1a1a;
+      background:linear-gradient(135deg,#ffcc00,#ff9900);
+      box-shadow:0 12px 28px rgba(255,170,0,.45);
+      transition:.2s;
+    }
+    button:hover{
+      transform:translateY(-2px);
+      box-shadow:0 18px 36px rgba(255,170,0,.6);
+    }
+    .error{
+      display:none;
+      margin-top:14px;
+      padding:10px;
+      border-radius:12px;
+      font-size:13px;
+      text-align:center;
+      background:rgba(255,0,0,.15);
+      border:1px solid rgba(255,0,0,.35);
+    }
+    footer{
+      margin-top:18px;
+      text-align:center;
+      font-size:11px;
+      color:#ddd;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay"></div>
+
+  <div class="login-box">
+    <h1>Connexion</h1>
+    <div class="subtitle">Accédez à votre espace sécurisé</div>
+
+    <form id="loginForm">
+      <div class="field">
+        <label>Nom d'utilisateur</label>
+        <input type="text" id="username" placeholder="Nom d'utilisateur" required />
+      </div>
+
+      <div class="field">
+        <label>Mot de passe</label>
+        <input type="password" id="password" placeholder="••••••••" required />
+      </div>
+
+      <button type="submit">Se connecter</button>
+      <div class="error" id="errorMsg">Nom d'utilisateur ou mot de passe incorrect</div>
+    </form>
+
+    <footer>© 2025 – Connexion sécurisée</footer>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e){
+      e.preventDefault();
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if(username === 'etelouhyacinthe' && password === 'yaya2003'){
+        window.location.href = 'acceuil.html';
+      } else {
+        const error = document.getElementById('errorMsg');
+        error.style.display = 'block';
+      }
+    });
+  </script>
+
+</body>
+</html>
